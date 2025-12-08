@@ -1,107 +1,108 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>q11f4 PANEL</title>
-    <style>
-        body {
-            background: #000;
-            color: #00ff66;
-            font-family: "Courier New", monospace;
-            margin: 0;
-            overflow: hidden;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q11F4 | Official</title>
 
-        h1 {
-            font-size: 35px;
-            text-align: center;
-            margin-top: 50px;
-            position: relative;
-            animation: glitch 1s infinite;
-        }
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: url('IMG-20251126-WA0005.jpg') no-repeat center center/cover;
+    font-family: monospace;
+    color: #00ffea;
+    height: 100vh;
+    overflow: hidden;
+}
 
-        @keyframes glitch {
-            0% { text-shadow: 2px 0 #00ff66; }
-            20% { text-shadow: -2px 0 #00ff66; }
-            40% { text-shadow: 2px 0 #33ff99; }
-            60% { text-shadow: -2px 0 #00ff66; }
-            80% { text-shadow: 1px 0 #00ff66; }
-            100% { text-shadow: -1px 0 #33ff99; }
-        }
+/* blur overlay */
+.overlay {
+    backdrop-filter: blur(4px);
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+}
 
-        .cursor::after {
-            content: "_";
-            animation: blink 0.8s infinite;
-        }
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+    font-size: 22px;
+}
 
-        @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0; }
-        }
+nav a {
+    color: #00ffe1;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
 
-        .terminal {
-            width: 80%;
-            max-width: 700px;
-            height: 300px;
-            margin: 30px auto;
-            border: 2px solid #00ff66;
-            padding: 15px;
-            box-shadow: 0 0 20px #00ff66;
-            overflow-y: hidden;
-            background: rgba(0, 20, 0, 0.5);
-        }
+nav a:hover {
+    border-bottom: 2px solid #00ffe1;
+}
 
-        .log {
-            animation: scroll 8s linear infinite;
-        }
+/* Terminal style text */
+#terminal {
+    font-size: 22px;
+    width: 90%;
+    max-width: 800px;
+    margin: 80px auto;
+    white-space: pre-line;
+    color: #00ffea;
+}
+.cursor {
+    display: inline-block;
+    width: 10px;
+    height: 22px;
+    background: #00fff7;
+    animation: blink 0.7s infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
 
-        @keyframes scroll {
-            from { transform: translateY(100%); }
-            to { transform: translateY(-100%); }
-        }
-
-        .button {
-            display: block;
-            width: 80%;
-            margin: 15px auto;
-            padding: 12px;
-            border: 2px solid #00ff66;
-            color: #00ff66;
-            background: #000;
-            text-align: center;
-            font-size: 18px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .button:hover {
-            background: #003300;
-            box-shadow: 0 0 15px #00ff66;
-        }
-    </style>
+</style>
 </head>
 
 <body>
+<div class="overlay">
 
-<h1>q11f4 // CONTROL PANEL</h1>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
 
-<div class="terminal">
-    <div class="log">
-        <p>> INITIALIZING MODULES...</p>
-        <p>> SYSTEM CHECK... OK</p>
-        <p>> INTERFACE STATUS... ACTIVE</p>
-        <p>> SIGNAL ROUTES... ONLINE</p>
-        <p>> NO EXTERNAL CONNECTIONS DETECTED</p>
-        <p>> VISUAL ENGINE READY</p>
-        <p>> PANEL LOADED SUCCESSFULLY</p>
-    </div>
+<div id="terminal"></div>
+
 </div>
 
-<div class="button">> SYSTEM STATUS</div>
-<div class="button">> DATA STREAM</div>
-<div class="button">> CONSOLE ACCESS</div>
-<div class="button">> DIAGNOSTICS</div>
+<script>
+const text = [
+    "Initializing Q11F4 system...",
+    "Loading user profile: Syed Muhammad Jawad Bukhari...",
+    "Establishing secure connection...",
+    "Decrypting UI modules...",
+    "Launching interface...",
+    "",
+    ">>> Welcome to the official website."
+];
 
-<p style="text-align:center; margin-top:20px;" class="cursor">READY</p>
+let i = 0;
+let speed = 60;
+
+function type() {
+    if (i < text.length) {
+        document.getElementById("terminal").innerHTML += text[i] + "\n";
+        i++;
+        setTimeout(type, speed);
+    } else {
+        document.getElementById("terminal").innerHTML += "<span class='cursor'></span>";
+    }
+}
+type();
+</script>
 
 </body>
-  </html>
+</html>
