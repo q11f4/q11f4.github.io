@@ -1,34 +1,86 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact | Q11F4</title>
 
 <style>
 body {
-    background: #000;
-    color: #00ffe1;
+    margin: 0;
+    padding: 0;
+    background: url('IMG-20251126-WA0005.jpg') no-repeat center center/cover;
     font-family: monospace;
-    padding: 30px;
+    color: #00ffe1;
+    height: 100vh;
 }
-a { color: #00ffe1; }
-</style>
 
+.overlay {
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(5px);
+    background: rgba(0,0,0,0.55);
+    padding: 40px;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+    font-size: 22px;
+}
+
+nav a {
+    color: #00ffe1;
+    text-decoration: none;
+}
+nav a:hover {
+    text-shadow: 0 0 10px #00ffe1;
+}
+
+h1 {
+    font-size: 35px;
+    text-shadow: 0 0 15px #00ffe1;
+}
+
+.links a {
+    display: block;
+    font-size: 22px;
+    color: #00ffe1;
+    margin-top: 10px;
+    text-decoration: none;
+}
+.links a:hover {
+    text-shadow: 0 0 10px #00ffe1;
+}
+</style>
 </head>
 
 <body>
-<h2>> Contact</h2>
+<div class="overlay">
 
-<p>Instagram:<br>
-<a href="https://www.instagram.com/syedjawadbukhariofficial?igsh=cmRpMGY1bHVteXl0" target="_blank">
-@syedjawadbukhariofficial
-</a></p>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
 
-<p>Facebook:<br>
-<a href="https://www.facebook.com/syedjawadbukhariofficial" target="_blank">
-facebook.com/syedjawadbukhariofficial
-</a></p>
+<h1>> Contact</h1>
 
-<p><a href="index.html">> Back</a></p>
+<p>You can reach me through the following platforms:</p>
 
+<div class="links">
+    <a href="https://www.instagram.com/syedjawadbukhariofficial?igsh=cmRpMGY1bHVteXl0" target="_blank">
+        Instagram
+    </a>
+
+    <a href="https://www.facebook.com/syedjawadbukhariofficial" target="_blank">
+        Facebook
+    </a>
+</div>
+
+</div>
 </body>
 </html>
