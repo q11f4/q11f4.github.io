@@ -9,14 +9,13 @@
 body {
     margin: 0;
     padding: 0;
-    background: url('IMG-20251126-WA0005.jpg') no-repeat center center/cover;
+    background: url('AddText_12-08-07.00.39_polarr.jpg') no-repeat center center/cover;
     font-family: monospace;
     color: #00ffea;
     height: 100vh;
     overflow: hidden;
 }
 
-/* blur overlay */
 .overlay {
     backdrop-filter: blur(4px);
     width: 100%;
@@ -24,7 +23,6 @@ body {
     background: rgba(0,0,0,0.55);
 }
 
-/* Navigation */
 nav {
     display: flex;
     justify-content: center;
@@ -44,7 +42,6 @@ nav a:hover {
     border-bottom: 2px solid #00ffe1;
 }
 
-/* Terminal style text */
 #terminal {
     font-size: 22px;
     width: 90%;
@@ -60,8 +57,9 @@ nav a:hover {
     background: #00fff7;
     animation: blink 0.7s infinite;
 }
-@keyframes blink { 50% { opacity: 0; } }
-
+@keyframes blink {
+    50% { opacity: 0; }
+}
 </style>
 </head>
 
@@ -81,16 +79,16 @@ nav a:hover {
 <script>
 const text = [
     "Initializing Q11F4 system...",
-    "Loading user profile: Syed Muhammad Jawad Bukhari...",
-    "Establishing secure connection...",
-    "Decrypting UI modules...",
-    "Launching interface...",
+    "User detected: Syed Muhammad Jawad Bukhari...",
+    "Granting admin privileges...",
+    "Loading encrypted modules...",
+    "System ready.",
     "",
-    ">>> Welcome to the official website."
+    ">>> Welcome to the official interface."
 ];
 
 let i = 0;
-let speed = 60;
+let speed = 50;
 
 function type() {
     if (i < text.length) {
